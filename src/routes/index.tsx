@@ -55,6 +55,12 @@ const categories = [
 
 const activityPreviews = [
   {
+    src: "/images/atividade-colorindo.webp",
+    title: "Uma página para explorar",
+    detail: "Exemplo visual de atividade para colorir e brincar no papel.",
+    alt: "Cena ilustrativa de uma criança colorindo uma atividade impressa do Mundo das Descobertas Kids",
+  },
+  {
     src: "/images/atividades-mesa-xadrez.webp",
     title: "Tudo à mão para brincar",
     detail: "Uma forma simples de separar as folhas e os lápis.",
@@ -78,12 +84,20 @@ const questions = [
     "A proposta é disponibilizar o material em formato digital para baixar e imprimir. Os detalhes de entrega serão informados quando a versão final estiver definida.",
   ],
   [
+    "O kit é físico ou digital?",
+    "A proposta é digital, para baixar e imprimir em casa. Não haverá envio de um produto físico.",
+  ],
+  [
     "As imagens mostram as páginas definitivas?",
     "Não. As imagens desta página são cenas ilustrativas para apresentar o conceito. As páginas finais ainda estão sendo preparadas.",
   ],
   [
     "Já existe um preço ou uma forma de pagamento?",
     "As condições da oferta ainda não foram definidas. Quando o kit estiver pronto, esta página será atualizada com as informações de compra.",
+  ],
+  [
+    "Já posso comprar o kit?",
+    "Ainda não. O material está em desenvolvimento e a compra será aberta quando a versão final e as condições da oferta estiverem prontas.",
   ],
   [
     "Que tipos de atividade estão previstos?",
@@ -93,6 +107,8 @@ const questions = [
 
 function Index() {
   const checkoutUrl = import.meta.env.VITE_CHECKOUT_URL?.trim();
+  const primaryCtaHref = checkoutUrl || "#atividades";
+  const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Explorar atividades";
 
   return (
     <main
@@ -100,7 +116,7 @@ function Index() {
       className="min-h-screen overflow-hidden bg-[#FFFCF4] pb-20 text-[#18344B] sm:pb-0"
     >
       <div className="bg-[#125B8A] px-4 py-2.5 text-center text-[11px] font-bold tracking-wide text-white sm:text-sm">
-        O MUNDO DAS DESCOBERTAS KIDS ESTÁ EM DESENVOLVIMENTO
+        ATIVIDADES PARA IMPRIMIR, CRIAR E DESCOBRIR EM FAMÍLIA
       </div>
 
       <header className="sticky top-0 z-30 border-b border-[#E5EDF1]/80 bg-[#FFFCF4]/95 shadow-[0_3px_14px_rgba(24,52,75,.04)] backdrop-blur">
@@ -136,62 +152,92 @@ function Index() {
             </a>
           </nav>
           <a
-            href="#proposta"
+            href={primaryCtaHref}
+            target={checkoutUrl ? "_blank" : undefined}
+            rel={checkoutUrl ? "noopener noreferrer" : undefined}
             className="shrink-0 rounded-full bg-[#1479B8] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#125B8A] sm:px-5 sm:py-3 sm:text-sm"
           >
-            Conhecer a proposta <ArrowRight className="ml-1 inline" size={15} />
+            {primaryCtaLabel} <ArrowRight className="ml-1 inline" size={15} />
           </a>
         </div>
       </header>
 
-      <section className="relative mx-auto grid max-w-7xl items-center gap-9 px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:grid-cols-[.95fr_1.05fr] lg:gap-12">
-        <div className="relative z-10">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5D982] bg-[#FFF5D6] px-3.5 py-2 text-[10px] font-black uppercase tracking-[.12em] text-[#8E6500] sm:text-xs">
-            <Star size={14} fill="currentColor" /> Uma ideia para cada momento de curiosidade
+      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top,_#FFF0C3_0%,_#FFFCF4_55%)]">
+        <div className="mx-auto max-w-7xl px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14">
+          <div className="mx-auto max-w-4xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F5D982] bg-white/80 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.12em] text-[#8E6500] sm:text-xs">
+              <Star size={14} fill="currentColor" /> Uma ideia nova começa com curiosidade
+            </div>
+            <h1 className="mx-auto mt-5 max-w-4xl text-[2.45rem] font-black leading-[1.04] tracking-[-.045em] text-[#17344C] sm:text-6xl">
+              Mais ideias para brincar, criar e{" "}
+              <span className="text-[#1479B8]">descobrir em família.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-[#52697A] sm:text-lg sm:leading-8">
+              O Mundo das Descobertas Kids está preparando um kit digital de atividades para
+              imprimir, com propostas de alfabeto, números, formas, cores, desenho e pequenos
+              desafios.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-extrabold text-[#23445B] sm:text-xs">
+              {["Arquivo digital", "Para imprimir em casa", "5 frentes de atividades"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#DCEAF1] bg-white/90 px-3 py-2 shadow-sm"
+                  >
+                    <Check className="mr-1 inline text-[#3D9655]" size={14} strokeWidth={3} />
+                    {item}
+                  </span>
+                ),
+              )}
+            </div>
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={checkoutUrl || "#atividades"}
+                target={checkoutUrl ? "_blank" : undefined}
+                rel={checkoutUrl ? "noopener noreferrer" : undefined}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F04632] px-8 py-4 text-base font-black text-white shadow-[0_12px_28px_rgba(240,70,50,.24)] transition hover:-translate-y-0.5 hover:bg-[#D93827]"
+              >
+                {checkoutUrl ? "Quero meu kit" : "Ver as atividades"} <ArrowRight size={18} />
+              </a>
+              <a
+                href="#como-funciona"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-extrabold text-[#1479B8] transition hover:text-[#125B8A]"
+              >
+                Ver como funciona <ArrowDown size={15} />
+              </a>
+            </div>
+            <p className="mt-4 text-xs leading-5 text-[#718491]">
+              Kit em desenvolvimento. A oferta ainda não está aberta e as cenas são ilustrativas.
+            </p>
           </div>
-          <h1 className="max-w-2xl text-[2.65rem] font-black leading-[1.04] tracking-[-.045em] text-[#17344C] sm:text-6xl">
-            Quando surgir o “o que vamos fazer?”, tenha{" "}
-            <span className="text-[#1479B8]">uma ideia para começar.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-[#52697A] sm:text-lg sm:leading-8">
-            Conheça a proposta do Mundo das Descobertas Kids: um kit digital de atividades para
-            imprimir, com ideias de alfabeto, números, cores, desenho e pequenos desafios.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#atividades"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-7 py-4 text-base font-black text-white shadow-[0_9px_22px_rgba(244,106,61,.24)] transition hover:-translate-y-0.5 hover:bg-[#DF542D]"
-            >
-              Ver as atividades previstas <ArrowRight size={18} />
-            </a>
-            <a
-              href="#como-funciona"
-              className="flex items-center justify-center gap-2 text-sm font-bold text-[#1479B8] transition hover:text-[#125B8A] sm:justify-start"
-            >
-              Ver como funciona <ArrowDown size={15} />
-            </a>
-          </div>
-          <p className="mt-6 max-w-lg text-xs leading-5 text-[#718491]">
-            O kit está em desenvolvimento. As imagens e páginas desta apresentação são ilustrativas.
-          </p>
-        </div>
 
-        <div className="relative mx-auto w-full max-w-[680px]">
-          <div className="absolute -right-5 -top-4 size-28 rounded-full bg-[#FFD44F]/55 blur-3xl sm:size-44" />
-          <div className="absolute -bottom-4 -left-4 size-32 rounded-full bg-[#9BD5F3]/65 blur-3xl sm:size-48" />
-          <figure className="relative overflow-hidden rounded-[1.8rem] border-[6px] border-white bg-white shadow-[0_24px_70px_rgba(26,72,101,.17)] sm:rotate-1 sm:rounded-[2.2rem] sm:border-[9px]">
-            <img
-              src="/images/mae-e-crianca.webp"
-              alt="Cena ilustrativa de uma mãe e filha explorando juntas um livro e uma atividade impressa"
-              width={1200}
-              height={800}
-              className="aspect-[3/2] w-full object-cover"
-              fetchPriority="high"
-            />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold text-[#52697A] shadow sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-xs">
-              Cena ilustrativa de uso
-            </figcaption>
-          </figure>
+          <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-[1.35fr_.65fr] md:items-stretch">
+            <figure className="relative overflow-hidden rounded-[1.8rem] border-[6px] border-white bg-white shadow-[0_24px_70px_rgba(26,72,101,.17)] sm:rounded-[2.2rem] sm:border-[9px]">
+              <img
+                src="/images/mae-e-crianca.webp"
+                alt="Cena ilustrativa de uma mãe e filha explorando juntas um livro e uma atividade impressa"
+                width={1200}
+                height={800}
+                className="aspect-[3/2] w-full object-cover"
+                fetchPriority="high"
+              />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold text-[#52697A] shadow sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-xs">
+                Cena ilustrativa de uso
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-[1.8rem] border-[6px] border-white bg-white shadow-[0_18px_48px_rgba(26,72,101,.12)] sm:rounded-[2.2rem] sm:border-[9px]">
+              <img
+                src="/images/atividade-colorindo.webp"
+                alt="Cena ilustrativa de uma atividade impressa para colorir"
+                width={900}
+                height={1200}
+                className="aspect-[3/2] w-full object-cover md:aspect-auto md:h-full"
+              />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold text-[#52697A] shadow sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-xs">
+                Exemplo ilustrativo de atividade
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -200,17 +246,17 @@ function Index() {
           <Feature
             icon={<Download size={19} />}
             title="Formato digital"
-            text="A proposta é baixar e imprimir em casa."
+            text="Formato digital pensado para imprimir em casa."
           />
           <Feature
             icon={<Sparkles size={19} />}
             title="Aprender brincando"
-            text="Ideias para explorar letras, cores e formas."
+            text="Cinco frentes de atividades em preparação."
           />
           <Feature
             icon={<Heart size={19} />}
             title="Momentos em família"
-            text="Uma atividade pode abrir espaço para criar junto."
+            text="Propostas para brincar e descobrir em família."
           />
         </div>
       </section>
@@ -219,23 +265,24 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_.9fr]">
           <div>
             <span className="text-xs font-black uppercase tracking-[.18em] text-[#A06B00]">
-              Quando bate a dúvida
+              Para os dias em que falta uma ideia
             </span>
             <h2
               id="inspiration-title"
               className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              Uma tarde diferente pode começar com uma pergunta simples.
+              A curiosidade aparece. Nem sempre a próxima brincadeira também.
             </h2>
             <p className="mt-4 max-w-xl leading-7 text-[#5C6871]">
-              Nem sempre é fácil pensar em uma nova brincadeira. O kit está sendo planejado para
-              reunir ideias de desenho, contagem, observação e pequenos desafios em um só lugar.
+              O Mundo das Descobertas Kids está sendo criado para reunir ideias de desenho,
+              contagem, observação e pequenos desafios em um só lugar — prontas para sair da tela e
+              chegar à mesa de casa.
             </p>
             <a
               href="#atividades"
               className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_9px_22px_rgba(244,106,61,.2)] transition hover:-translate-y-0.5 hover:bg-[#DF542D]"
             >
-              Ver o que está previsto <ArrowRight size={17} />
+              Explorar as atividades <ArrowRight size={17} />
             </a>
           </div>
 
@@ -264,7 +311,7 @@ function Index() {
               ))}
             </div>
             <p className="mt-4 text-[11px] leading-5 text-[#788994]">
-              Exemplos de temas previstos; as atividades finais ainda estão em criação.
+              Os temas estão em desenvolvimento e podem mudar até a versão final.
             </p>
           </div>
         </div>
@@ -276,14 +323,14 @@ function Index() {
       >
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-black uppercase tracking-[.18em] text-[#1479B8]">
-            O que está previsto no kit
+            IDEIAS PARA DIFERENTES MOMENTOS
           </span>
           <h2 className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">
-            O que a criança poderá explorar?
+            Uma proposta, cinco caminhos para descobrir.
           </h2>
           <p className="mt-4 text-base leading-7 text-[#5D7180]">
-            Letras, cores, desenho, jogos e pequenos desafios estão entre as ideias previstas para o
-            kit.
+            Cada tema foi pensado para convidar a criança a observar, criar, contar e experimentar
+            no próprio ritmo.
           </p>
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
@@ -303,7 +350,7 @@ function Index() {
           ))}
         </div>
         <p className="mt-5 text-center text-[11px] leading-5 text-[#788994]">
-          As páginas e atividades finais ainda estão sendo desenvolvidas.
+          Categorias planejadas para o kit. O conteúdo final está em preparação.
         </p>
       </section>
 
@@ -315,17 +362,17 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#CFE5D8] bg-white px-3.5 py-2 text-[10px] font-black uppercase tracking-[.15em] text-[#287250]">
-              <Printer size={14} /> Uma ideia para a mesa de casa
+              <Printer size={14} /> Veja o conceito em cena
             </span>
             <h2
               id="preview-title"
               className="mt-5 text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              Veja como a proposta pode ganhar forma no dia a dia.
+              Do papel à mesa: veja o tipo de atividade que estamos preparando.
             </h2>
             <p className="mt-4 leading-7 text-[#52697A]">
-              As cenas abaixo mostram uma direção visual para imprimir, organizar e explorar
-              atividades. Toque em uma imagem para ampliá-la.
+              Explore uma amostra visual da proposta: atividades para colorir, observar e fazer em
+              família. Toque em uma imagem para ampliar.
             </p>
           </div>
           <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible">
@@ -363,22 +410,22 @@ function Index() {
             ))}
           </div>
           <p className="mt-4 text-center text-xs leading-6 text-[#637A6C]">
-            As imagens não representam as páginas finais do produto.
+            Imagens ilustrativas; as páginas finais ainda estão sendo preparadas.
           </p>
           <div className="mx-auto mt-8 flex max-w-5xl flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-[#DCE9E1] bg-white px-5 py-5 shadow-[0_8px_24px_rgba(29,69,49,.05)] sm:flex-row sm:items-center sm:px-7">
             <div>
               <h3 className="text-base font-black text-[#23445B] sm:text-lg">
-                Quer conhecer o passo a passo da proposta?
+                Mais ideias para transformar curiosidade em brincadeira.
               </h3>
               <p className="mt-1 text-sm leading-6 text-[#647A86]">
-                Veja como as atividades foram pensadas para sair do arquivo e chegar à mesa.
+                Entenda como o kit foi pensado para sair do digital e chegar à mesa de casa.
               </p>
             </div>
             <a
               href="#como-funciona"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#1479B8] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#125B8A]"
             >
-              Ver os passos <ArrowRight size={16} />
+              Ver como funciona <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -392,34 +439,34 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-black uppercase tracking-[.18em] text-[#A06B00]">
-              Uma rotina simples
+              Fácil de entender, simples de preparar
             </span>
             <h2
               id="steps-title"
               className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              Da escolha da atividade ao momento de descobrir.
+              Escolha uma ideia. Prepare o papel. Descubram juntos.
             </h2>
             <p className="mt-4 leading-7 text-[#5C6871]">
-              A proposta é que cada atividade seja fácil de preparar e dê espaço para a criança
-              experimentar no próprio ritmo.
+              A experiência planejada é direta: atividades digitais para imprimir e explorar com a
+              criança, no ritmo de vocês.
             </p>
           </div>
           <div className="mt-9 grid gap-4 md:grid-cols-3">
             <Step
               number="01"
               title="Escolham"
-              text="Procurem uma ideia pelo tema ou pelo tipo de brincadeira do momento."
+              text="Escolham um tema entre as atividades do kit."
             />
             <Step
               number="02"
               title="Preparem"
-              text="Separem a folha e os materiais indicados quando o conteúdo estiver pronto."
+              text="Baixem e imprimam a atividade quando o kit estiver disponível."
             />
             <Step
               number="03"
               title="Descubram"
-              text="Acompanhem a criança e conversem sobre o que ela percebeu."
+              text="Aproveitem a atividade para criar e conversar juntos."
             />
           </div>
         </div>
@@ -429,21 +476,20 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 rounded-[1.8rem] bg-[#EAF6FC] p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="max-w-3xl">
             <span className="text-xs font-black uppercase tracking-[.16em] text-[#1479B8]">
-              Um projeto em preparação
+              Uma proposta para a rotina de casa
             </span>
             <h2 className="mt-3 text-2xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-3xl">
-              Veja o que já sabemos sobre o kit e a oferta.
+              Tenha uma ideia à mão para o próximo “o que vamos fazer?”.
             </h2>
             <p className="mt-3 leading-6 text-[#52697A]">
-              O conteúdo final e as condições de compra serão apresentados quando estiverem
-              definidos.
+              Explore as atividades planejadas para imprimir, criar e descobrir em família.
             </p>
           </div>
           <a
             href="#proposta"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_9px_22px_rgba(244,106,61,.18)] transition hover:-translate-y-0.5 hover:bg-[#DF542D]"
           >
-            Conhecer a proposta <ArrowRight size={17} />
+            Ver a proposta completa <ArrowRight size={17} />
           </a>
         </div>
       </section>
@@ -456,23 +502,23 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_.8fr]">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] text-[#FFE28A]">
-              <Sparkles size={13} /> Em desenvolvimento
+              <Sparkles size={13} /> A proposta do kit
             </span>
             <h2
               id="offer-title"
               className="mt-5 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl"
             >
-              Estamos preparando um kit para abrir novas possibilidades de brincadeira.
+              Uma coleção digital para tirar as ideias do papel e levar a descoberta para a rotina.
             </h2>
             <p className="mt-4 max-w-xl leading-7 text-white/80">
-              O Mundo das Descobertas Kids ainda não está disponível para compra. Quando a versão
-              final estiver pronta, esta página vai trazer os detalhes do conteúdo e da oferta.
+              Reúna atividades de desenho, contagem, formas e cores em um só lugar. O conteúdo está
+              sendo preparado; a compra será aberta quando a versão final estiver pronta.
             </p>
             <ul className="mt-6 space-y-3 text-sm font-semibold text-white/90">
               {[
-                "Atividades educativas em formato digital",
-                "Ideias para desenhar, contar e explorar",
-                "Informações de compra publicadas junto com o lançamento",
+                "Arquivo digital planejado para baixar e imprimir",
+                "Atividades de letras, números, cores e formas",
+                "Ideias de desenho, atenção, memória e jogos",
               ].map((item) => (
                 <li key={item} className="flex gap-2.5">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white/15 text-[#FFE28A]">
@@ -487,30 +533,28 @@ function Index() {
           <div className="rounded-[1.7rem] bg-white p-5 text-[#18344B] shadow-2xl sm:rounded-[2rem] sm:p-7">
             <div className="text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF2D4] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.12em] text-[#9E6500]">
-                <Star size={13} fill="currentColor" /> Apresentação do kit
+                <Star size={13} fill="currentColor" /> O que está sendo preparado
               </span>
               <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-[1.7rem]">
                 Mundo das Descobertas Kids
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#52697A]">
-                Atividades para imprimir, criar e aprender brincando em família.
+                Mais repertório de atividades para os momentos de curiosidade.
               </p>
             </div>
-            <div className="mx-auto mt-5 grid min-h-44 place-items-center rounded-2xl border border-[#DCEAF1] bg-[radial-gradient(circle_at_top_right,_#FFF2D4,_transparent_55%),linear-gradient(135deg,_#EAF6FC,_#F7FBFD)] p-6">
-              <div className="text-center">
-                <img
-                  src="/images/logo-mundo-descobertas.svg"
-                  alt="Mundo das Descobertas Kids"
-                  width={540}
-                  height={140}
-                  loading="lazy"
-                  className="mx-auto h-20 w-auto max-w-full object-contain"
-                />
-                <p className="mt-3 text-xs font-bold text-[#52697A]">
-                  Um kit digital em desenvolvimento
-                </p>
-              </div>
-            </div>
+            <figure className="mx-auto mt-5 overflow-hidden rounded-2xl border border-[#DCEAF1] bg-[#F7FBFD]">
+              <img
+                src="/images/atividade-colorindo.webp"
+                alt="Cena ilustrativa de uma atividade impressa para colorir"
+                width={900}
+                height={1200}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption className="px-4 py-3 text-center text-xs font-semibold text-[#52697A]">
+                Cena ilustrativa — conteúdo final em desenvolvimento
+              </figcaption>
+            </figure>
             {checkoutUrl ? (
               <a
                 href={checkoutUrl}
@@ -523,16 +567,15 @@ function Index() {
             ) : (
               <div className="mt-6 rounded-2xl bg-[#F2F7FA] px-4 py-4 text-center">
                 <p className="text-sm font-extrabold text-[#23445B]">
-                  A oferta ainda não está aberta
+                  O kit ainda não está à venda
                 </p>
                 <p className="mt-1 text-xs leading-5 text-[#617887]">
-                  Preço e condições serão informados quando o material estiver pronto.
+                  Preço, prazo e condições serão publicados quando a oferta for definida.
                 </p>
               </div>
             )}
             <p className="mt-4 text-center text-[11px] leading-5 text-[#788994]">
-              Conteúdo final, disponibilidade e condições de compra serão confirmados antes do
-              lançamento.
+              Não há preço, prazo promocional ou limite de vagas definidos neste pré-lançamento.
             </p>
           </div>
         </div>
@@ -591,10 +634,12 @@ function Index() {
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5EDF1] bg-white/95 p-3 shadow-[0_-6px_24px_rgba(24,52,75,.08)] backdrop-blur sm:hidden">
         <a
-          href="#proposta"
+          href={primaryCtaHref}
+          target={checkoutUrl ? "_blank" : undefined}
+          rel={checkoutUrl ? "noopener noreferrer" : undefined}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-5 py-3.5 text-sm font-black text-white"
         >
-          Conhecer a proposta <ArrowRight size={17} />
+          {checkoutUrl ? "Quero acessar o kit" : "Conhecer o kit"} <ArrowRight size={17} />
         </a>
       </div>
     </main>
