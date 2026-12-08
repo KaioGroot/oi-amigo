@@ -632,7 +632,7 @@ function Index() {
         <p className="mt-2">© {new Date().getFullYear()} · Todos os direitos reservados.</p>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5EDF1] bg-white/95 py-3 pl-3 pr-36 shadow-[0_-6px_24px_rgba(24,52,75,.08)] backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5EDF1] bg-white/95 py-3 pl-3 pr-44 shadow-[0_-6px_24px_rgba(24,52,75,.08)] backdrop-blur sm:hidden">
         <a
           href={primaryCtaHref}
           target={checkoutUrl ? "_blank" : undefined}
