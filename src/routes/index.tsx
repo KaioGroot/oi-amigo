@@ -639,7 +639,7 @@ function Index() {
           rel={checkoutUrl ? "noopener noreferrer" : undefined}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-5 py-3.5 text-sm font-black text-white"
         >
-          {checkoutUrl ? "Comprar" : "Ver atividades"} <ArrowRight size={17} />
+          {checkoutUrl ? "Comprar" : "Explorar"} <ArrowRight size={17} />
         </a>
       </div>
     </main>
