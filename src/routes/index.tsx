@@ -632,14 +632,14 @@ function Index() {
         <p className="mt-2">© {new Date().getFullYear()} · Todos os direitos reservados.</p>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5EDF1] bg-white/95 p-3 shadow-[0_-6px_24px_rgba(24,52,75,.08)] backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5EDF1] bg-white/95 py-3 pl-3 pr-36 shadow-[0_-6px_24px_rgba(24,52,75,.08)] backdrop-blur sm:hidden">
         <a
           href={primaryCtaHref}
           target={checkoutUrl ? "_blank" : undefined}
           rel={checkoutUrl ? "noopener noreferrer" : undefined}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-5 py-3.5 text-sm font-black text-white"
         >
-          {checkoutUrl ? "Quero acessar o kit" : "Conhecer o kit"} <ArrowRight size={17} />
+          {checkoutUrl ? "Comprar" : "Ver atividades"} <ArrowRight size={17} />
         </a>
       </div>
     </main>
