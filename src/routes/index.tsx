@@ -15,6 +15,7 @@ import {
   Star,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { SocialProofGallery } from "../components/social-proof-gallery";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -140,6 +141,9 @@ function Index() {
           >
             <a className="transition hover:text-[#1479B8]" href="#atividades">
               Atividades
+            </a>
+            <a className="transition hover:text-[#1479B8]" href="#relatos">
+              Relatos
             </a>
             <a className="transition hover:text-[#1479B8]" href="#como-funciona">
               Como funciona
@@ -430,6 +434,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <SocialProofGallery checkoutUrl={checkoutUrl} />
 
       <section
         id="como-funciona"
