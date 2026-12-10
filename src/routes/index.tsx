@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Brain,
   Check,
-  Download,
   Heart,
   Hash,
   Palette,
@@ -25,31 +24,31 @@ const categories = [
   {
     icon: Hash,
     title: "Alfabeto e números",
-    detail: "Letras, contagem e primeiros desafios",
+    detail: "Contato com letras, números e contagem",
     color: "bg-[#E4F3FC] text-[#1479B8]",
   },
   {
     icon: Shapes,
     title: "Formas e cores",
-    detail: "Observar, comparar e reconhecer",
+    detail: "Observar, comparar e reconhecer padrões",
     color: "bg-[#FFF2C8] text-[#B47A00]",
   },
   {
     icon: Brain,
     title: "Atenção e memória",
-    detail: "Pequenos desafios para pensar",
+    detail: "Desafios para exercitar atenção e memória",
     color: "bg-[#E7F5E9] text-[#3D9655]",
   },
   {
     icon: Palette,
     title: "Desenho e pintura",
-    detail: "Espaço para criar e colorir",
+    detail: "Criar, imaginar e explorar cores",
     color: "bg-[#FFE9DF] text-[#E85D32]",
   },
   {
     icon: Puzzle,
     title: "Jogos educativos",
-    detail: "Aprender brincando em cada página",
+    detail: "Pensar e aprender brincando",
     color: "bg-[#F1E9FC] text-[#8653B8]",
   },
 ];
@@ -104,12 +103,20 @@ const questions = [
     "Que tipos de atividade estão previstos?",
     "A proposta inclui ideias de alfabeto e números, formas e cores, atenção e memória, desenho, pintura e jogos educativos.",
   ],
+  [
+    "Como as atividades podem contribuir para o desenvolvimento?",
+    "Os temas foram pensados para oferecer oportunidades de praticar letras, números, observação, atenção, memória e criatividade brincando. O conteúdo final ainda está em desenvolvimento, então não prometemos resultados específicos.",
+  ],
+  [
+    "Preciso saber ensinar ou preparar uma aula?",
+    "A ideia é dar um ponto de partida para explorar junto, sem exigir que o adulto saiba todas as respostas. A criança pode tentar, perguntar e seguir no próprio ritmo.",
+  ],
 ];
 
 function Index() {
   const checkoutUrl = import.meta.env.VITE_CHECKOUT_URL?.trim();
   const primaryCtaHref = checkoutUrl || "#atividades";
-  const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Explorar atividades";
+  const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Ver os temas do kit";
 
   return (
     <main
@@ -170,19 +177,19 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14">
           <div className="mx-auto max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F5D982] bg-white/80 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.12em] text-[#8E6500] sm:text-xs">
-              <Star size={14} fill="currentColor" /> Uma ideia nova começa com curiosidade
+              <Star size={14} fill="currentColor" /> Para o próximo “tô entediado”
             </div>
             <h1 className="mx-auto mt-5 max-w-4xl text-[2.45rem] font-black leading-[1.04] tracking-[-.045em] text-[#17344C] sm:text-6xl">
-              Mais ideias para brincar, criar e{" "}
-              <span className="text-[#1479B8]">descobrir em família.</span>
+              Sem ideias para o próximo “tô entediado”?{" "}
+              <span className="text-[#1479B8]">Comece com uma brincadeira que também ensina.</span>
             </h1>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-[#52697A] sm:text-lg sm:leading-8">
-              O Mundo das Descobertas Kids está preparando um kit digital de atividades para
-              imprimir, com propostas de alfabeto, números, formas, cores, desenho e pequenos
-              desafios.
+              O Mundo das Descobertas Kids está preparando atividades digitais para imprimir e
+              explorar em família. Um ponto de partida para praticar letras, números, observação e
+              criatividade brincando — sem você precisar inventar tudo na hora.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-extrabold text-[#23445B] sm:text-xs">
-              {["Arquivo digital", "Para imprimir em casa", "5 frentes de atividades"].map(
+              {["Atividades digitais", "Para imprimir em casa", "Ideias para fazer junto"].map(
                 (item) => (
                   <span
                     key={item}
@@ -201,17 +208,17 @@ function Index() {
                 rel={checkoutUrl ? "noopener noreferrer" : undefined}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F04632] px-8 py-4 text-base font-black text-white shadow-[0_12px_28px_rgba(240,70,50,.24)] transition hover:-translate-y-0.5 hover:bg-[#D93827]"
               >
-                {checkoutUrl ? "Quero meu kit" : "Ver as atividades"} <ArrowRight size={18} />
+                {checkoutUrl ? "Quero meu kit" : "Ver as ideias do kit"} <ArrowRight size={18} />
               </a>
               <a
-                href="#como-funciona"
+                href="#relatos"
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-extrabold text-[#1479B8] transition hover:text-[#125B8A]"
               >
-                Ver como funciona <ArrowDown size={15} />
+                Ler relatos de famílias <ArrowDown size={15} />
               </a>
             </div>
             <p className="mt-4 text-xs leading-5 text-[#718491]">
-              Kit em desenvolvimento. A oferta ainda não está aberta e as cenas são ilustrativas.
+              Em desenvolvimento — o kit ainda não está à venda. As cenas são ilustrativas.
             </p>
           </div>
 
@@ -245,22 +252,22 @@ function Index() {
         </div>
       </section>
 
-      <section aria-label="Sobre a proposta" className="border-y border-[#E5EDF1] bg-white">
+      <section aria-label="Benefícios da proposta" className="border-y border-[#E5EDF1] bg-white">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8 sm:py-7">
           <Feature
-            icon={<Download size={19} />}
-            title="Formato digital"
-            text="Formato digital pensado para imprimir em casa."
+            icon={<Puzzle size={19} />}
+            title="Uma ideia organizada"
+            text="Um ponto de partida quando você não quer buscar do zero."
           />
           <Feature
-            icon={<Sparkles size={19} />}
-            title="Aprender brincando"
-            text="Cinco frentes de atividades em preparação."
+            icon={<Brain size={19} />}
+            title="Prática com propósito"
+            text="Letras, números, formas, atenção, memória e criação."
           />
           <Feature
             icon={<Heart size={19} />}
-            title="Momentos em família"
-            text="Propostas para brincar e descobrir em família."
+            title="Vínculo sem cobrança"
+            text="Explore junto, sem transformar brincadeira em aula."
           />
         </div>
       </section>
@@ -269,37 +276,42 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_.9fr]">
           <div>
             <span className="text-xs font-black uppercase tracking-[.18em] text-[#A06B00]">
-              Para os dias em que falta uma ideia
+              A DOR NÃO É FALTA DE VONTADE. É FALTA DE TEMPO PARA PLANEJAR.
             </span>
             <h2
               id="inspiration-title"
               className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              A curiosidade aparece. Nem sempre a próxima brincadeira também.
+              Você quer ver seu filho descobrindo coisas novas. O difícil é saber por onde começar.
             </h2>
             <p className="mt-4 max-w-xl leading-7 text-[#5C6871]">
-              O Mundo das Descobertas Kids está sendo criado para reunir ideias de desenho,
-              contagem, observação e pequenos desafios em um só lugar — prontas para sair da tela e
-              chegar à mesa de casa.
+              Você quer estimular seu filho, mas entre trabalho, casa e rotina é difícil pesquisar
+              ou inventar uma brincadeira toda vez. Quando chega o “o que eu faço agora?”, ter uma
+              ideia organizada pode facilitar o primeiro passo — e oferecer uma alternativa para
+              variar o tempo de tela.
             </p>
             <a
               href="#atividades"
               className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_9px_22px_rgba(244,106,61,.2)] transition hover:-translate-y-0.5 hover:bg-[#DF542D]"
             >
-              Explorar as atividades <ArrowRight size={17} />
+              Veja a proposta do kit <ArrowRight size={17} />
             </a>
           </div>
 
           <div className="rounded-[1.8rem] border border-[#F0D98A] bg-white p-5 shadow-[0_12px_35px_rgba(97,75,23,.08)] sm:p-7">
             <p className="text-xs font-black uppercase tracking-[.15em] text-[#1479B8]">
-              Uma ideia pode virar...
+              Um começo pode virar...
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[
-                { icon: Palette, label: "um desenho", color: "bg-[#FFE9DF] text-[#E85D32]" },
-                { icon: Hash, label: "uma contagem", color: "bg-[#E4F3FC] text-[#1479B8]" },
-                { icon: Shapes, label: "um jogo de formas", color: "bg-[#FFF2C8] text-[#B47A00]" },
-                { icon: Puzzle, label: "um pequeno desafio", color: "bg-[#F1E9FC] text-[#8653B8]" },
+                { icon: Palette, label: "criar um desenho", color: "bg-[#FFE9DF] text-[#E85D32]" },
+                { icon: Hash, label: "brincar com números", color: "bg-[#E4F3FC] text-[#1479B8]" },
+                {
+                  icon: Shapes,
+                  label: "observar formas e cores",
+                  color: "bg-[#FFF2C8] text-[#B47A00]",
+                },
+                { icon: Puzzle, label: "tentar um desafio", color: "bg-[#F1E9FC] text-[#8653B8]" },
               ].map(({ icon: Icon, label, color }) => (
                 <div
                   key={label}
@@ -315,7 +327,7 @@ function Index() {
               ))}
             </div>
             <p className="mt-4 text-[11px] leading-5 text-[#788994]">
-              Os temas estão em desenvolvimento e podem mudar até a versão final.
+              São ideias planejadas para o kit; a seleção final está em desenvolvimento.
             </p>
           </div>
         </div>
@@ -327,14 +339,15 @@ function Index() {
       >
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-black uppercase tracking-[.18em] text-[#1479B8]">
-            IDEIAS PARA DIFERENTES MOMENTOS
+            UM PONTO DE PARTIDA PARA CADA TIPO DE DESCOBERTA
           </span>
           <h2 className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">
-            Uma proposta, cinco caminhos para descobrir.
+            Atividades que convidam a criança a pensar, criar e tentar.
           </h2>
           <p className="mt-4 text-base leading-7 text-[#5D7180]">
-            Cada tema foi pensado para convidar a criança a observar, criar, contar e experimentar
-            no próprio ritmo.
+            A proposta vai além de ocupar o tempo: cada tema foi planejado para abrir espaço à
+            prática de habilidades como linguagem, raciocínio, atenção, memória e criatividade —
+            sempre brincando e no próprio ritmo.
           </p>
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
@@ -354,7 +367,7 @@ function Index() {
           ))}
         </div>
         <p className="mt-5 text-center text-[11px] leading-5 text-[#788994]">
-          Categorias planejadas para o kit. O conteúdo final está em preparação.
+          A seleção final de atividades está em desenvolvimento; estes são os temas planejados.
         </p>
       </section>
 
@@ -372,11 +385,12 @@ function Index() {
               id="preview-title"
               className="mt-5 text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              Do papel à mesa: veja o tipo de atividade que estamos preparando.
+              Menos tempo procurando uma ideia. Mais espaço para explorar juntos.
             </h2>
             <p className="mt-4 leading-7 text-[#52697A]">
-              Explore uma amostra visual da proposta: atividades para colorir, observar e fazer em
-              família. Toque em uma imagem para ampliar.
+              Veja cenas ilustrativas da experiência que estamos preparando: sair da tela, abrir
+              espaço para a curiosidade e ter um começo simples para a brincadeira. Toque em uma
+              imagem para ampliar.
             </p>
           </div>
           <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible">
@@ -419,10 +433,11 @@ function Index() {
           <div className="mx-auto mt-8 flex max-w-5xl flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-[#DCE9E1] bg-white px-5 py-5 shadow-[0_8px_24px_rgba(29,69,49,.05)] sm:flex-row sm:items-center sm:px-7">
             <div>
               <h3 className="text-base font-black text-[#23445B] sm:text-lg">
-                Mais ideias para transformar curiosidade em brincadeira.
+                A ideia não é fazer perfeito. É começar juntos.
               </h3>
               <p className="mt-1 text-sm leading-6 text-[#647A86]">
-                Entenda como o kit foi pensado para sair do digital e chegar à mesa de casa.
+                Veja a proposta para escolher uma atividade, preparar o papel e explorar no ritmo de
+                vocês.
               </p>
             </div>
             <a
@@ -445,34 +460,34 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-black uppercase tracking-[.18em] text-[#A06B00]">
-              Fácil de entender, simples de preparar
+              Um começo simples para a vida real
             </span>
             <h2
               id="steps-title"
               className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
             >
-              Escolha uma ideia. Prepare o papel. Descubram juntos.
+              Escolham uma atividade. Imprimam. Descubram juntos.
             </h2>
             <p className="mt-4 leading-7 text-[#5C6871]">
-              A experiência planejada é direta: atividades digitais para imprimir e explorar com a
-              criança, no ritmo de vocês.
+              Quando a versão final estiver pronta, a proposta é facilitar o primeiro passo — sem
+              exigir que você saiba todas as respostas ou transforme a brincadeira em uma aula.
             </p>
           </div>
           <div className="mt-9 grid gap-4 md:grid-cols-3">
             <Step
               number="01"
               title="Escolham"
-              text="Escolham um tema entre as atividades do kit."
+              text="Escolham uma ideia de desenho, números, formas ou pequenos desafios."
             />
             <Step
               number="02"
               title="Preparem"
-              text="Baixem e imprimam a atividade quando o kit estiver disponível."
+              text="A proposta é acessar o arquivo digital e imprimir em casa."
             />
             <Step
               number="03"
               title="Descubram"
-              text="Aproveitem a atividade para criar e conversar juntos."
+              text="Deixem a criança explorar, perguntar e tentar no ritmo dela."
             />
           </div>
         </div>
@@ -482,20 +497,21 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 rounded-[1.8rem] bg-[#EAF6FC] p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="max-w-3xl">
             <span className="text-xs font-black uppercase tracking-[.16em] text-[#1479B8]">
-              Uma proposta para a rotina de casa
+              Para os dias em que falta uma ideia
             </span>
             <h2 className="mt-3 text-2xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-3xl">
-              Tenha uma ideia à mão para o próximo “o que vamos fazer?”.
+              Ajude a transformar o “não sei o que fazer” em um começo possível.
             </h2>
             <p className="mt-3 leading-6 text-[#52697A]">
-              Explore as atividades planejadas para imprimir, criar e descobrir em família.
+              Veja como as atividades estão sendo pensadas para praticar habilidades brincando e
+              criar mais momentos de descoberta em família.
             </p>
           </div>
           <a
             href="#proposta"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_9px_22px_rgba(244,106,61,.18)] transition hover:-translate-y-0.5 hover:bg-[#DF542D]"
           >
-            Ver a proposta completa <ArrowRight size={17} />
+            Conhecer a proposta <ArrowRight size={17} />
           </a>
         </div>
       </section>
@@ -514,17 +530,18 @@ function Index() {
               id="offer-title"
               className="mt-5 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl"
             >
-              Uma coleção digital para tirar as ideias do papel e levar a descoberta para a rotina.
+              Um ponto de partida para quando seu filho quer fazer algo — e você está sem ideias.
             </h2>
             <p className="mt-4 max-w-xl leading-7 text-white/80">
-              Reúna atividades de desenho, contagem, formas e cores em um só lugar. O conteúdo está
-              sendo preparado; a compra será aberta quando a versão final estiver pronta.
+              Estamos preparando atividades digitais para imprimir, com desenho, contagem, formas,
+              cores e desafios. A intenção é ajudar você a oferecer uma alternativa envolvente e
+              praticar habilidades importantes brincando. O conteúdo final ainda está em preparação.
             </p>
             <ul className="mt-6 space-y-3 text-sm font-semibold text-white/90">
               {[
-                "Arquivo digital planejado para baixar e imprimir",
-                "Atividades de letras, números, cores e formas",
-                "Ideias de desenho, atenção, memória e jogos",
+                "Um ponto de partida quando faltar uma ideia",
+                "Prática de letras, números, cores e formas por meio da brincadeira",
+                "Propostas de desenho, atenção, memória e pequenos desafios",
               ].map((item) => (
                 <li key={item} className="flex gap-2.5">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white/15 text-[#FFE28A]">
@@ -545,7 +562,7 @@ function Index() {
                 Mundo das Descobertas Kids
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#52697A]">
-                Mais repertório de atividades para os momentos de curiosidade.
+                Atividades planejadas para ajudar você a começar uma brincadeira com intenção.
               </p>
             </div>
             <figure className="mx-auto mt-5 overflow-hidden rounded-2xl border border-[#DCEAF1] bg-[#F7FBFD]">
@@ -573,10 +590,11 @@ function Index() {
             ) : (
               <div className="mt-6 rounded-2xl bg-[#F2F7FA] px-4 py-4 text-center">
                 <p className="text-sm font-extrabold text-[#23445B]">
-                  O kit ainda não está à venda
+                  O kit ainda está em desenvolvimento
                 </p>
                 <p className="mt-1 text-xs leading-5 text-[#617887]">
-                  Preço, prazo e condições serão publicados quando a oferta for definida.
+                  A página será atualizada quando o material e as condições de compra estiverem
+                  definidos.
                 </p>
               </div>
             )}
@@ -618,16 +636,17 @@ function Index() {
       <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto flex max-w-3xl flex-col items-center rounded-[1.8rem] border border-[#DCEAF1] bg-[#F4FAFD] px-6 py-8 text-center sm:px-10">
           <h2 className="text-2xl font-black tracking-[-.035em] text-[#17344C] sm:text-3xl">
-            Quer rever o que está sendo preparado?
+            Você não precisa inventar uma atividade do zero.
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-[#617887]">
-            Confira o estágio atual do Mundo das Descobertas Kids e as informações da oferta.
+            Conheça a proposta que está sendo preparada para levar mais curiosidade, prática e
+            brincadeira para a rotina de vocês.
           </p>
           <a
             href="#proposta"
             className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#DF542D]"
           >
-            Ver o estado do kit <ArrowRight size={17} />
+            Conhecer a proposta <ArrowRight size={17} />
           </a>
         </div>
       </section>
@@ -645,7 +664,7 @@ function Index() {
           rel={checkoutUrl ? "noopener noreferrer" : undefined}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F46A3D] px-5 py-3.5 text-sm font-black text-white"
         >
-          {checkoutUrl ? "Comprar" : "Explorar"} <ArrowRight size={17} />
+          {checkoutUrl ? "Comprar" : "Ver os temas"} <ArrowRight size={17} />
         </a>
       </div>
     </main>

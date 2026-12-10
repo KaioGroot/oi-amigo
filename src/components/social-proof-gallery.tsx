@@ -3,7 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 const stories = [
   {
     name: "Juliana Oliveira",
-    title: "Uma tarde de experimentos",
+    title: "Uma tarde inteira de descobertas",
     summary:
       "Juliana conta que o filho passou a tarde fazendo experimentos e aprendendo sobre ciência.",
     image: "/images/depoimento-juliana.jpg",
@@ -11,7 +11,7 @@ const stories = [
   },
   {
     name: "Camila Santos",
-    title: "A vontade de descobrir continua",
+    title: "A curiosidade pela próxima experiência",
     summary:
       "Camila relata que o filho quis entender como as coisas funcionavam e perguntou pela próxima experiência.",
     image: "/images/depoimento-camila.jpg",
@@ -19,7 +19,7 @@ const stories = [
   },
   {
     name: "Fernanda Silva",
-    title: "Curiosidade que cresce",
+    title: "Mais vontade de experimentar e aprender",
     summary:
       "Fernanda conta que o filho pediu para fazer mais experimentos e demonstrou interesse por ciências.",
     image: "/images/depoimento-fernanda.jpg",
@@ -41,17 +41,18 @@ export function SocialProofGallery({ checkoutUrl }: SocialProofGalleryProps) {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#F0D98E] bg-white px-3.5 py-2 text-[10px] font-black uppercase tracking-[.15em] text-[#9E6B00]">
-            <MessageCircle size={14} /> Experiências compartilhadas
+            <MessageCircle size={14} /> Relatos reais de famílias
           </span>
           <h2
             id="social-proof-title"
             className="mt-5 text-3xl font-black leading-tight tracking-[-.035em] text-[#17344C] sm:text-4xl"
           >
-            Pequenas descobertas que viram histórias de família.
+            Quando a criança se envolve, a curiosidade continua depois da atividade.
           </h2>
           <p className="mt-4 leading-7 text-[#5D7180]">
-            Mensagens reais de famílias que já exploraram as atividades, compartilhadas com
-            autorização.
+            Nestas mensagens autorizadas, as famílias contam sobre crianças curiosas, envolvidas e
+            querendo descobrir mais. São experiências anteriores com a marca; o kit digital desta
+            página ainda está em desenvolvimento.
           </p>
         </div>
 
@@ -103,10 +104,11 @@ export function SocialProofGallery({ checkoutUrl }: SocialProofGalleryProps) {
         <div className="mx-auto mt-8 flex max-w-6xl flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-[#F0E4C6] bg-white px-5 py-5 shadow-[0_8px_24px_rgba(74,57,20,.05)] sm:flex-row sm:items-center sm:px-7">
           <div>
             <h3 className="text-base font-black text-[#23445B] sm:text-lg">
-              Pronto para descobrir a proposta do kit?
+              Curiosidade, perguntas e vontade de tentar de novo: é esse tipo de momento que
+              queremos inspirar.
             </h3>
             <p className="mt-1 text-sm leading-6 text-[#647A86]">
-              Veja as atividades planejadas e como a experiência foi pensada.
+              Conheça a proposta que estamos preparando para ajudar você a começar.
             </p>
           </div>
           <a
