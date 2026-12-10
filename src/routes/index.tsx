@@ -7,6 +7,7 @@ import {
   Gift,
   Heart,
   Hash,
+  Menu,
   Palette,
   Printer,
   Puzzle,
@@ -15,7 +16,9 @@ import {
   Sparkles,
   Star,
   TreePine,
+  X,
 } from "lucide-react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { SocialProofGallery } from "../components/social-proof-gallery";
 
@@ -77,6 +80,14 @@ const activityPreviews = [
   },
 ];
 
+const navigationItems = [
+  { label: "Atividades", href: "#atividades" },
+  { label: "Relatos", href: "#relatos" },
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "O kit", href: "#proposta" },
+  { label: "Dúvidas", href: "#duvidas" },
+];
+
 const questions = [
   [
     "O kit já está pronto para baixar?",
@@ -117,6 +128,7 @@ const questions = [
 ];
 
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const checkoutUrl = import.meta.env.VITE_CHECKOUT_URL?.trim();
   const primaryCtaHref = checkoutUrl || "#atividades";
   const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Ver os temas do kit";
@@ -124,7 +136,7 @@ function Index() {
   return (
     <main
       id="topo"
-      className="min-h-screen overflow-hidden bg-[#FCFAF3] pb-20 text-[#18344B] sm:pb-0"
+      className="min-h-screen overflow-hidden bg-[#FCFAF3] pb-[calc(5rem+env(safe-area-inset-bottom))] text-[#18344B] sm:pb-0"
     >
       <div className="relative overflow-hidden border-b border-[#D9BD73] bg-gradient-to-r from-[#0F4938] via-[#176345] to-[#0F4938] px-4 py-2.5 text-center text-[9px] font-extrabold tracking-[.12em] text-white sm:text-xs">
         <TreePine
@@ -145,7 +157,7 @@ function Index() {
       </div>
 
       <header className="sticky top-0 z-30 border-b border-[#E1E9DC]/90 bg-[#FCFAF3]/95 shadow-[0_3px_14px_rgba(24,52,75,.04)] backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 sm:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1 px-3 py-2.5 sm:gap-4 sm:px-8 sm:py-4">
           <a
             href="#topo"
             className="flex shrink-0 items-center"
@@ -156,38 +168,60 @@ function Index() {
               alt="Mundo das Descobertas Kids"
               width={540}
               height={140}
-              className="h-[48px] w-auto max-w-[160px] object-contain sm:h-[62px] sm:max-w-[220px]"
+              className="h-10 w-auto max-w-[132px] object-contain sm:h-[62px] sm:max-w-[220px]"
             />
           </a>
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Fechar navegação" : "Abrir navegação"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-[#DCE7D9] bg-white text-[#176345] shadow-sm transition hover:bg-[#F0F6EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176345] lg:hidden"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
           <nav
             aria-label="Navegação principal"
-            className="hidden items-center gap-7 text-sm font-bold text-[#52697A] md:flex"
+            className="hidden items-center gap-7 text-sm font-bold text-[#52697A] lg:flex"
           >
-            <a className="transition hover:text-[#176345]" href="#atividades">
-              Atividades
-            </a>
-            <a className="transition hover:text-[#176345]" href="#relatos">
-              Relatos
-            </a>
-            <a className="transition hover:text-[#176345]" href="#como-funciona">
-              Como funciona
-            </a>
-            <a className="transition hover:text-[#176345]" href="#proposta">
-              O kit
-            </a>
-            <a className="transition hover:text-[#176345]" href="#duvidas">
-              Dúvidas
-            </a>
+            {navigationItems.map((item) => (
+              <a key={item.href} className="transition hover:text-[#176345]" href={item.href}>
+                {item.label}
+              </a>
+            ))}
           </nav>
           <a
             href={primaryCtaHref}
             target={checkoutUrl ? "_blank" : undefined}
             rel={checkoutUrl ? "noopener noreferrer" : undefined}
-            className="shrink-0 rounded-full bg-[#176345] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#0F4938] sm:px-5 sm:py-3 sm:text-sm"
+            className="shrink-0 whitespace-nowrap rounded-full bg-[#176345] px-3 py-2.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-[#0F4938] sm:px-5 sm:py-3 sm:text-sm"
           >
-            {primaryCtaLabel} <ArrowRight className="ml-1 inline" size={15} />
+            <span className="sm:hidden">{checkoutUrl ? "Acessar" : "Ver temas"}</span>
+            <span className="hidden sm:inline">{primaryCtaLabel}</span>
+            <ArrowRight className="ml-1 inline" size={14} />
           </a>
         </div>
+        <nav
+          id="mobile-navigation"
+          aria-label="Navegação móvel"
+          className={`absolute inset-x-4 top-full z-50 rounded-2xl border border-[#DCE7D9] bg-[#FFFDF8] p-2 shadow-[0_14px_36px_rgba(24,52,75,.16)] lg:hidden ${mobileMenuOpen ? "grid" : "hidden"}`}
+        >
+          <p className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.14em] text-[#788994]">
+            Navegação rápida
+          </p>
+          {navigationItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-11 items-center justify-between rounded-xl px-3 text-sm font-extrabold text-[#234B3E] transition hover:bg-[#F0F6EF] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#176345]"
+            >
+              {item.label}
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
       </header>
 
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_50%_0%,_#F5E8BD_0%,_#FFF9EB_35%,_#F8F6ED_68%,_#EDF5ED_100%)]">
@@ -207,7 +241,7 @@ function Index() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[#D6C68D] bg-white/85 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.12em] text-[#176345] shadow-[0_5px_16px_rgba(45,75,44,.06)] sm:text-xs">
               <Sparkles size={14} /> Um Natal com mais descobertas em família
             </div>
-            <h1 className="mx-auto mt-5 max-w-4xl text-[2.45rem] font-black leading-[1.04] tracking-[-.045em] text-[#173F35] sm:text-6xl">
+            <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(1.875rem,8vw,2.45rem)] font-black leading-[1.04] tracking-[-.045em] text-[#173F35] sm:text-[clamp(2.45rem,5.5vw,3.75rem)]">
               Sem ideias para o próximo “tô entediado”?{" "}
               <span className="text-[#B33A3E]">Comece com uma brincadeira que também ensina.</span>
             </h1>
@@ -716,14 +750,14 @@ function Index() {
         </p>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D9BD73] bg-[#FFFCF4]/95 py-3 pl-3 pr-44 shadow-[0_-6px_24px_rgba(24,52,75,.1)] backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D9BD73] bg-[#FFFCF4]/95 pb-[calc(.75rem+env(safe-area-inset-bottom))] pl-3 pr-44 pt-3 shadow-[0_-6px_24px_rgba(24,52,75,.1)] backdrop-blur sm:hidden">
         <a
           href={primaryCtaHref}
           target={checkoutUrl ? "_blank" : undefined}
           rel={checkoutUrl ? "noopener noreferrer" : undefined}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B33A3E] px-5 py-3.5 text-sm font-black text-white shadow-[0_6px_16px_rgba(179,58,62,.2)]"
+          className="flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#B33A3E] px-3 py-3 text-xs font-black text-white shadow-[0_6px_16px_rgba(179,58,62,.2)]"
         >
-          {checkoutUrl ? "Comprar" : "Ver os temas"} <ArrowRight size={17} />
+          {checkoutUrl ? "Comprar" : "Ver temas"} <ArrowRight size={15} />
         </a>
       </div>
     </main>
