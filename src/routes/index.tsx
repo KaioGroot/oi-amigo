@@ -288,7 +288,9 @@ function Index() {
             </p>
           </div>
 
-          <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-[1.8rem] bg-card shadow-[0_16px_40px_rgba(21,70,47,.12)] sm:rounded-[2.2rem]">
+          <div className="hero-player mx-auto mt-9 max-w-4xl">
+            <div className="hero-player-frame">
+            <div className="hero-player-surface">
             <video
               ref={heroVideoRef}
               aria-label="Vídeo de apresentação do Mundo das Descobertas Kids"
@@ -303,8 +305,12 @@ function Index() {
               preload="metadata"
               controls
               onVolumeChange={(event) => setVideoMuted(event.currentTarget.muted)}
-              className="aspect-video w-full object-contain"
+              className="block aspect-video w-full object-contain"
             />
+            <span className="hero-player-badge">
+              <span aria-hidden="true" className="hero-player-badge-icon">▶</span>
+              <span>Veja como funciona</span>
+            </span>
             <button
               type="button"
               aria-label={videoMuted ? "Ativar som do vídeo" : "Silenciar vídeo"}
@@ -315,11 +321,13 @@ function Index() {
                 video.muted = !video.muted;
                 setVideoMuted(video.muted);
               }}
-              className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-xs font-bold text-card-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-5 sm:top-5"
+              title={videoMuted ? "Ativar som" : "Silenciar"}
+              className="hero-player-sound"
             >
               {videoMuted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-              {videoMuted ? "Ativar som" : "Silenciar"}
             </button>
+            </div>
+            </div>
           </div>
 
           <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-[1.35fr_.65fr] md:items-stretch">

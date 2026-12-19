@@ -142,3 +142,134 @@
     color: var(--color-foreground);
   }
 }
+
+/* Warm, welcoming accents scoped to the home-page video player. */
+.hero-player {
+  --player-honey: oklch(0.88 0.12 86);
+  --player-peach: oklch(0.79 0.12 49);
+  --player-rose: oklch(0.84 0.09 12);
+  --player-cream: oklch(0.99 0.018 86);
+  --player-ink: oklch(0.32 0.045 157);
+  --player-shadow: oklch(0.3 0.04 157);
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-player::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8% -3%;
+  border-radius: 42% 58% 55% 45%;
+  background: radial-gradient(ellipse at 20% 30%, color-mix(in oklch, var(--player-honey) 32%, transparent), transparent 65%),
+    radial-gradient(ellipse at 85% 70%, color-mix(in oklch, var(--player-rose) 28%, transparent), transparent 65%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.hero-player::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -16px;
+  background: radial-gradient(circle at 2% 25%, var(--player-honey) 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 12%, var(--player-rose) 0 4px, transparent 5px),
+    radial-gradient(circle at 98% 73%, var(--player-peach) 0 3px, transparent 4px),
+    radial-gradient(circle at 12% 98%, var(--player-rose) 0 3px, transparent 4px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.hero-player-frame {
+  padding: 3px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, var(--player-cream), var(--player-honey) 24%, var(--player-peach) 58%, var(--player-rose) 84%, var(--player-cream));
+  box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--player-shadow) 28%, transparent),
+    0 8px 20px -12px color-mix(in oklch, var(--player-peach) 40%, transparent);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.hero-player-surface {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--player-cream);
+  border-radius: 33px;
+  background: var(--player-ink);
+}
+
+.hero-player-badge {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in oklch, var(--player-cream) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--player-cream) 91%, transparent);
+  color: var(--player-ink);
+  box-shadow: 0 4px 16px color-mix(in oklch, var(--player-shadow) 12%, transparent);
+  backdrop-filter: blur(12px);
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.hero-player-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--player-honey) 45%, var(--player-cream));
+  font-size: 9px;
+}
+
+.hero-player-sound {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in oklch, var(--player-cream) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--player-ink) 55%, transparent);
+  color: var(--player-cream);
+  box-shadow: 0 4px 14px color-mix(in oklch, var(--player-shadow) 18%, transparent);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.hero-player-sound:focus-visible {
+  outline: 3px solid var(--player-honey);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-player-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 30px 68px -20px color-mix(in oklch, var(--player-shadow) 32%, transparent);
+  }
+  .hero-player-sound:hover {
+    transform: scale(1.06);
+    background: color-mix(in oklch, var(--player-ink) 78%, transparent);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-player-frame { border-radius: 27px; padding: 2px; }
+  .hero-player-surface { border-radius: 25px; border-width: 3px; }
+  .hero-player-badge { top: 10px; left: 10px; gap: 6px; padding: 6px 9px; font-size: 10px; }
+  .hero-player-badge-icon { width: 20px; height: 20px; }
+  .hero-player-sound { top: 9px; right: 9px; width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-player-frame, .hero-player-sound { transition: none; }
+}
