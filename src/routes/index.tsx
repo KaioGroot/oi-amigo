@@ -16,9 +16,11 @@ import {
   Sparkles,
   Star,
   TreePine,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { SocialProofGallery } from "../components/social-proof-gallery";
 
@@ -129,7 +131,9 @@ const questions = [
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const checkoutUrl = import.meta.env.VITE_CHECKOUT_URL?.trim();
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"]?.trim();
   const primaryCtaHref = checkoutUrl || "#atividades";
   const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Ver os temas do kit";
 
@@ -282,6 +286,40 @@ function Index() {
             <p className="mt-4 text-xs leading-5 text-[#718491]">
               Em desenvolvimento — o kit ainda não está à venda. As cenas são ilustrativas.
             </p>
+          </div>
+
+          <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-[1.8rem] bg-card shadow-[0_16px_40px_rgba(21,70,47,.12)] sm:rounded-[2.2rem]">
+            <video
+              ref={heroVideoRef}
+              aria-label="Vídeo de apresentação do Mundo das Descobertas Kids"
+              src="/videos/mundo-descobertas-kids-header-realista.mp4"
+              poster="/images/mae-e-crianca.webp"
+              width={1280}
+              height={720}
+              autoPlay
+              muted={videoMuted}
+              loop
+              playsInline
+              preload="metadata"
+              controls
+              onVolumeChange={(event) => setVideoMuted(event.currentTarget.muted)}
+              className="aspect-video w-full object-contain"
+            />
+            <button
+              type="button"
+              aria-label={videoMuted ? "Ativar som do vídeo" : "Silenciar vídeo"}
+              aria-pressed={!videoMuted}
+              onClick={() => {
+                const video = heroVideoRef.current;
+                if (!video) return;
+                video.muted = !video.muted;
+                setVideoMuted(video.muted);
+              }}
+              className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-xs font-bold text-card-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-5 sm:top-5"
+            >
+              {videoMuted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
+              {videoMuted ? "Ativar som" : "Silenciar"}
+            </button>
           </div>
 
           <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-[1.35fr_.65fr] md:items-stretch">
