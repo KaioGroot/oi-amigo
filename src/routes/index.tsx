@@ -23,7 +23,7 @@ import {
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { SocialProofGallery } from "../components/social-proof-gallery";
-import heroVideoAsset from "../assets/mundo-descobertas-kids-header-influencer-produto.mp4.asset.json";
+import heroVideoAsset from "../assets/mundo-descobertas-kids-header-influencer-surrender-web.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
