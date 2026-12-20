@@ -23,8 +23,19 @@ import {
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { SocialProofGallery } from "../components/social-proof-gallery";
+import heroVideoAsset from "../assets/mundo-descobertas-kids-header-influencer-produto.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Mundo das Descobertas Kids — atividades para imprimir" },
+      { name: "description", content: "Conheça o conceito do Mundo das Descobertas Kids: atividades educativas para imprimir, colorir e explorar em família." },
+      { property: "og:title", content: "Mundo das Descobertas Kids — atividades para imprimir" },
+      { property: "og:description", content: "Uma proposta colorida para aprender brincando com atividades imprimíveis e descobertas em família." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
@@ -241,11 +252,12 @@ function Index() {
           size={34}
         />
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14">
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+          <div className="mx-auto min-w-0 max-w-4xl lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#D6C68D] bg-white/85 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.12em] text-[#176345] shadow-[0_5px_16px_rgba(45,75,44,.06)] sm:text-xs">
               <Sparkles size={14} /> Um Natal com mais descobertas em família
             </div>
-            <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(1.875rem,8vw,2.45rem)] font-black leading-[1.04] tracking-[-.045em] text-[#173F35] sm:text-[clamp(2.45rem,5.5vw,3.75rem)]">
+            <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(1.875rem,8vw,2.45rem)] font-black leading-[1.04] tracking-[-.045em] text-[#173F35] sm:text-[clamp(2.45rem,5.5vw,3.75rem)] lg:text-[clamp(2.45rem,4vw,3.25rem)]">
               Sem ideias para o próximo “tô entediado”?{" "}
               <span className="text-[#B33A3E]">Comece com uma brincadeira que também ensina.</span>
             </h1>
@@ -254,7 +266,7 @@ function Index() {
               explorar em família. Um ponto de partida para praticar letras, números, observação e
               criatividade brincando — sem você precisar inventar tudo na hora.
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-extrabold text-[#23445B] sm:text-xs">
+            <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-extrabold text-[#23445B] sm:text-xs lg:justify-start">
               {["Atividades digitais", "Para imprimir em casa", "Ideias para fazer junto"].map(
                 (item) => (
                   <span
@@ -267,7 +279,7 @@ function Index() {
                 ),
               )}
             </div>
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
               <a
                 href={checkoutUrl || "#atividades"}
                 target={checkoutUrl ? "_blank" : undefined}
@@ -288,16 +300,16 @@ function Index() {
             </p>
           </div>
 
-          <div className="hero-player mx-auto mt-9 max-w-4xl">
+          <div className="hero-player mx-auto w-full max-w-[300px] lg:max-w-[320px]">
             <div className="hero-player-frame">
             <div className="hero-player-surface">
             <video
               ref={heroVideoRef}
               aria-label="Vídeo de apresentação do Mundo das Descobertas Kids"
-              src="/videos/mundo-descobertas-kids-header-realista.mp4"
-              poster="/images/mae-e-crianca.webp"
-              width={1280}
-              height={720}
+              src={heroVideoAsset.url}
+              poster="/videos/mundo-descobertas-kids-header-influencer-produto.webp"
+              width={720}
+              height={1280}
               autoPlay
               muted={videoMuted}
               loop
@@ -305,7 +317,7 @@ function Index() {
               preload="metadata"
               controls
               onVolumeChange={(event) => setVideoMuted(event.currentTarget.muted)}
-              className="block aspect-video w-full object-contain"
+              className="block aspect-[9/16] w-full object-contain"
             />
             <span className="hero-player-badge">
               <span aria-hidden="true" className="hero-player-badge-icon">▶</span>
@@ -328,6 +340,7 @@ function Index() {
             </button>
             </div>
             </div>
+          </div>
           </div>
 
           <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-[1.35fr_.65fr] md:items-stretch">
