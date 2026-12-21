@@ -16,13 +16,12 @@ import {
   Sparkles,
   Star,
   TreePine,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { SocialProofGallery } from "../components/social-proof-gallery";
+import { HeroVideoPlayer } from "../components/hero-video-player";
 import heroVideoAsset from "../assets/mundo-descobertas-kids-header-influencer-surrender-web.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -142,8 +141,6 @@ const questions = [
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [videoMuted, setVideoMuted] = useState(true);
   const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"]?.trim();
   const primaryCtaHref = checkoutUrl || "#atividades";
   const primaryCtaLabel = checkoutUrl ? "Acessar oferta" : "Ver os temas do kit";
@@ -300,47 +297,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="hero-player mx-auto w-full max-w-[300px] lg:max-w-[320px]">
-            <div className="hero-player-frame">
-            <div className="hero-player-surface">
-            <video
-              ref={heroVideoRef}
-              aria-label="Vídeo de apresentação do Mundo das Descobertas Kids"
-              src={heroVideoAsset.url}
-              poster="/videos/mundo-descobertas-kids-header-influencer-produto.webp"
-              width={720}
-              height={1280}
-              autoPlay
-              muted={videoMuted}
-              loop
-              playsInline
-              preload="metadata"
-              controls
-              onVolumeChange={(event) => setVideoMuted(event.currentTarget.muted)}
-              className="block aspect-[9/16] w-full object-contain"
-            />
-            <span className="hero-player-badge">
-              <span aria-hidden="true" className="hero-player-badge-icon">▶</span>
-              <span>Veja como funciona</span>
-            </span>
-            <button
-              type="button"
-              aria-label={videoMuted ? "Ativar som do vídeo" : "Silenciar vídeo"}
-              aria-pressed={!videoMuted}
-              onClick={() => {
-                const video = heroVideoRef.current;
-                if (!video) return;
-                video.muted = !video.muted;
-                setVideoMuted(video.muted);
-              }}
-              title={videoMuted ? "Ativar som" : "Silenciar"}
-              className="hero-player-sound"
-            >
-              {videoMuted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-            </button>
-            </div>
-            </div>
-          </div>
+          <HeroVideoPlayer src={heroVideoAsset.url} poster="/videos/mundo-descobertas-kids-header-influencer-produto.webp" />
           </div>
 
           <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-[1.35fr_.65fr] md:items-stretch">
